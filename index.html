@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>E-Rapot</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a4f45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="E-Rapot">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('erapot-theme');}catch(e){}
+if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+document.documentElement.setAttribute('data-theme',t);
+if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||4)<=2)document.documentElement.classList.add('lite');})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="mini" id="mini" aria-hidden="true">
+  <div class="ml"><b id="mnm">Rata-rata nilai</b><small id="mcnt"></small></div>
+  <div class="mn" id="mavg">–</div>
+  <div class="mp"><i id="mpi"></i></div>
+</div>
+
+<div class="app">
+  <header class="hero" id="hero">
+    <div class="who">
+      <div class="topline"><span class="tag">E-RAPOT</span><button type="button" class="mode" id="mode"></button></div>
+      <label for="nama">Nama</label>
+      <input id="nama" placeholder="Ketik namamu" maxlength="40" autocomplete="off">
+      <label for="kelas">Kelas</label>
+      <input id="kelas" class="kls" placeholder="Contoh: XI RPL 1" maxlength="20" autocomplete="off">
+    </div>
+    <div class="ring">
+      <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="fg" cx="50" cy="50" r="44"/></svg>
+      <div class="t"><div class="n" id="ravg">–</div><div class="s">rata-rata</div></div>
+    </div>
+  </header>
+
+  <div class="sec" id="sec">
+    <div><h2>Daftar nilai</h2><small id="cnt"></small><div class="prog"><i id="progi"></i></div></div>
+    <button class="pill" id="edt" type="button"></button>
+  </div>
+  <p class="hint" id="hint" hidden>Ketuk nama untuk mengganti, pakai panah untuk mengurutkan, atau geser baris ke kiri untuk menghapus. Ketuk Selesai kalau sudah.</p>
+
+  <div class="srt" id="srt"></div>
+  <ul class="list" id="list"></ul>
+
+  <div class="total">
+    <div><small>Jumlah nilai</small><b id="sum">–</b></div>
+    <div><small>Rata-rata</small><b id="avg">–</b></div>
+  </div>
+
+  <div class="cc" id="cc"><div class="ci"><div class="ch"><b>Grafik nilai</b><small id="clg"></small></div><div class="cgw" id="cgw"><div class="cg" id="cg"></div></div></div></div>
+  <button class="btn cta" id="kartu" type="button">Buat kartu rapor</button>
+
+  <div class="actions">
+    <button class="btn" id="reset" type="button">Kosongkan nilai</button>
+    <button class="btn p" type="button" onclick="window.print()">Cetak</button>
+  </div>
+  <button class="lnk" id="rall" type="button">Reset semua data</button>
+  <p class="cr">© 2026 Yulio</p>
+</div>
+
+<button class="fab" id="up" type="button" aria-label="Kembali ke atas"></button>
+<canvas id="cf" style="position:fixed;inset:0;pointer-events:none;z-index:70"></canvas>
+<div class="ov" id="ov" hidden><div class="sheet" role="dialog" aria-label="Kartu rapor">
+<div class="grip"></div><canvas id="cv" width="1080" height="1350"></canvas>
+<label for="qt">Kata-kata di kartu</label><input id="qt" maxlength="70" placeholder="Tulis kata-katamu" autocomplete="off">
+<div class="chips" id="qchips"></div>
+<label>Warna kartu</label><div class="chips" id="thm"></div>
+<label class="tg"><input type="checkbox" id="sm" checked> Tampilkan nilai per mapel</label>
+<div class="row2"><button class="btn" id="cls" type="button">Tutup</button><button class="btn" id="shr" type="button">Bagikan</button><button class="btn p" id="dl" type="button">Simpan</button></div>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});</script>
+</body>
+</html>
